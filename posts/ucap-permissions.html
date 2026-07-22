@@ -92,11 +92,11 @@
 
   <p>Applied to a runtime, this means: your program has a capability for each resource it's allowed to touch — a specific file, a specific network address, a specific subprocess. Not "files in general." Not "the network." A <em>specific</em> thing, explicitly granted.</p>
 
-  <p>This is what UCap implements in Layer36. Every UAPI call — every interaction with the host environment — goes through a capability check. The default is deny. If you haven't been granted the capability, the call fails with a clear error, not a mysterious permission denied from four layers down the stack.</p>
+  <p>This is what UCap implements in Krate. Every UAPI call and every interaction with the host environment goes through a capability check. The default is deny. If you have not been granted the capability, the call fails with a clear error, not a mysterious permission denied from four layers down the stack.</p>
 
   <h2>what this looks like in practice</h2>
 
-  <p>When you run a Layer36 app, the manifest declares what capabilities it needs: <code>fs.read:/path/to/dir</code>, <code>net.connect:api.example.com:443</code>, whatever it actually requires. The user sees this before the app runs. They grant or deny. The runtime enforces it.</p>
+  <p>When you run a Krate app, the manifest declares what capabilities it needs: <code>fs.read:/path/to/dir</code>, <code>net.connect:api.example.com:443</code> or whatever it actually requires. The user sees this before the app runs. They grant or deny. The runtime enforces it.</p>
 
   <p>A compromised dependency can't exfiltrate your home directory, because it was never granted a capability to read it. A buggy library can't open arbitrary network connections, because it was never granted <code>net.connect:*</code>. The blast radius of any failure is bounded by what you said the app needed.</p>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Why software should be portable like files — @incyashraj</title>
-<meta name="description" content="A PDF just works everywhere. Why doesn't software? The idea behind Layer36." />
+<meta name="description" content="A PDF just works everywhere. Why doesn't software? The idea behind Krate." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;700&family=Inter:wght@400;500;700&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,700&display=swap" rel="stylesheet">
@@ -80,11 +80,11 @@
 
   <h2>where this came from</h2>
 
-  <p>I spent six months at the Communication Systems Research Group at UZH studying distributed systems — how things coordinate across boundaries they don't control. Then I built Karana OS, an intent-driven OS for IoT devices: custom kernel, scheduler, hardware abstraction layer, 200,000 lines. The whole project was a lesson in what happens when you don't think carefully about the boundary between your logic and the platform underneath it. You end up with code that is deeply married to one host, impossible to move.</p>
+  <p>I spent six months at the Communication Systems Group at UZH studying distributed systems and how things coordinate across boundaries they do not control. Later, independently, I built Karana OS, an intent driven operating system experiment for IoT devices with a custom kernel, scheduler and hardware abstraction layer. The project taught me what happens when you do not think carefully about the boundary between your logic and the platform underneath it. You end up with code that is deeply married to one host and difficult to move.</p>
 
   <p>Then I built Bouclier — an ERC-7579 permission layer for AI agents on EVM chains. Five deployed contracts, 128,000 fuzz calls, a full threat model. The core insight there was about <em>capability discipline</em>: the idea that every action an agent takes should be explicitly permitted, and that permission should be checked at a well-defined boundary, not assumed.</p>
 
-  <p>Those two projects pointed at the same problem from different directions. One was about portability. The other was about permission. Layer36 is what happens when you take both seriously at the same time.</p>
+  <p>Those two projects pointed at the same problem from different directions. One was about portability. The other was about permission. Krate is what happens when you take both seriously at the same time.</p>
 
   <h2>the actual idea</h2>
 
@@ -102,11 +102,11 @@
 
   <p>But the friction is the point. Capability discipline forces you to be honest about what your software actually needs. It makes the permission surface visible. It makes it auditable. And it means a compromised dependency can only do what you said it could do — not everything the OS will let a process do.</p>
 
-  <p>This isn't a new idea. It goes back to the object-capability model, to Plan 9, to a long tradition of people who thought carefully about the boundary between a program and its environment. Layer36 is an attempt to make that tradition practical for the kind of software people ship today.</p>
+  <p>This isn't a new idea. It goes back to the object capability model, to Plan 9 and to a long tradition of people who thought carefully about the boundary between a program and its environment. Krate is an attempt to make that tradition practical for the kind of software people ship today.</p>
 
   <h2>where we are</h2>
 
-  <p>Layer36 v0.1.0-rc1 ships a desktop runtime in Rust with Wasmtime, a CLI with <code>run</code>, <code>version</code>, and <code>doctor</code>, UAPI for CLI-style apps, UCap capability checks, and the same <code>.wasm</code> binary running on Windows, macOS, and Linux. There's a full threat model, architecture decision records, and public docs.</p>
+  <p>Krate v0.1.0-rc1 ships a desktop runtime in Rust with Wasmtime, a CLI with <code>run</code>, <code>version</code> and <code>doctor</code>, UAPI for CLI style apps, UCap capability checks and the same <code>.wasm</code> binary running on Windows, macOS and Linux. There is a full threat model, architecture decision records and public documentation.</p>
 
   <p>It's early. The surface is deliberately small. But the same binary runs on three platforms today — and when we extend the host adapters, it will run on more without the app changing at all.</p>
 

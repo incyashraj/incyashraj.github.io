@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Universal protocols are becoming important in the AI era — @incyashraj</title>
-<meta name="description" content="MCP connects agents to tools. A2A connects agents to agents. Layer36 is about the execution boundary: how AI-generated software runs safely on real machines." />
+<meta name="description" content="MCP connects agents to tools. A2A connects agents to agents. Krate is about the execution boundary: how AI-generated software runs safely on real machines." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;700&family=Inter:wght@400;500;700&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,700&display=swap" rel="stylesheet">
@@ -240,7 +240,7 @@
       <div class="protocol-copy"><b>agent to tools and data</b><span>A common way for AI systems to reach tools, APIs, files, and external context.</span></div>
     </div>
     <div class="protocol-row">
-      <div class="protocol-name">Layer36</div>
+      <div class="protocol-name">Krate</div>
       <div class="protocol-copy"><b>generated app to host machine</b><span>A runtime model for portable software artifacts, explicit permissions, and native host behavior.</span></div>
     </div>
   </div>
@@ -255,22 +255,22 @@
 
   <blockquote>The problem isn't whether AI can write code. It's whether that code can run somewhere safe.</blockquote>
 
-  <h2>where layer36 fits in</h2>
+  <h2>where Krate fits in</h2>
 
-  <p>This is the gap I built Layer36 to sit in. Not between agent and tool — that's MCP. Not between agent and agent — that's A2A. Between generated software and the host machine.</p>
+  <p>This is the gap I built Krate to sit in. Not between agent and tool, which is MCP. Not between agent and agent, which is A2A. Between generated software and the host machine.</p>
 
   <p>The idea has three parts. First, WebAssembly as the execution format — a <code>.wasm</code> binary is portable and sandboxed by design. The same file runs on macOS, Windows, and Linux without any changes. Second, a single API surface called UAPI — instead of letting apps talk directly to the OS using each platform's different syscall conventions, everything goes through one interface. The runtime translates it for the host underneath.</p>
 
   <p>Third, and most important, capability checks by default. Every UAPI call goes through UCap, a permission layer that defaults to deny. An app declares what it needs — read this directory, open a network connection, write output. The user grants it. Nothing else runs. No silent access, no ambient authority.</p>
 
-  <div class="runtime-strip" aria-label="Layer36 execution boundary">
+  <div class="runtime-strip" aria-label="Krate execution boundary">
     <div class="runtime-box">
       <strong>generated software</strong>
       <span>Written by a developer, an AI coding tool, or an agent workflow.</span>
     </div>
     <div class="arrow">→</div>
     <div class="runtime-box layer36">
-      <strong>layer36 runtime</strong>
+      <strong>Krate runtime</strong>
       <span>Portable artifact, UAPI calls, UCap permission checks, host adapter boundary.</span>
     </div>
     <div class="arrow">→</div>
@@ -286,23 +286,23 @@
 
   <p>But capability discipline forces you to be honest. You have to say what your app actually needs. That permission surface is then visible — you can read it in a manifest, audit it, restrict it. And if something goes wrong, the damage is bounded. A compromised dependency can only do what you said it could do, not everything the OS will allow.</p>
 
-  <p>This isn't a new idea. It goes back to the object-capability model, to Plan 9, to decades of thinking about the right boundary between a program and its environment. Layer36 is an attempt to make that practical for software people actually ship today.</p>
+  <p>This isn't a new idea. It goes back to the object capability model, to Plan 9 and to decades of thinking about the right boundary between a program and its environment. Krate is an attempt to make that practical for software people actually ship today.</p>
 
   <h2>how the three fit together</h2>
 
-  <p>MCP, A2A, and Layer36 each sit at a different boundary in the same stack. An agent might use MCP to pull context from a database, coordinate with a specialist agent over A2A, write a small utility in response, and ship that utility as a Layer36 artifact that runs safely on your machine.</p>
+  <p>MCP, A2A and Krate each sit at a different boundary in the same stack. An agent might use MCP to pull context from a database, coordinate with a specialist agent over A2A, write a small utility in response and ship that utility as a Krate artifact that runs safely on your machine.</p>
 
   <ul class="mini-list">
     <li><strong>MCP:</strong> agent ↔ tools and data</li>
     <li><strong>A2A:</strong> agent ↔ agent</li>
-    <li><strong>Layer36:</strong> generated software ↔ host machine</li>
+    <li><strong>Krate:</strong> generated software ↔ host machine</li>
   </ul>
 
   <p>None of them replace each other. They're solving different problems at different layers. The pattern they share is the same one: define a clear boundary, give it a protocol, and let the ecosystem build around it.</p>
 
   <h2>where this is going</h2>
 
-  <p>Layer36 v0.1.0-rc1 is out now — a desktop runtime in Rust with Wasmtime, a CLI, UAPI for CLI-style apps, UCap capability checks, and the same <code>.wasm</code> binary running on Windows, macOS, and Linux. It's early, the surface is deliberately small, but the portable execution is working.</p>
+  <p>Krate v0.1.0-rc1 is out now. It is a desktop runtime in Rust with Wasmtime, a CLI, UAPI for CLI style apps, UCap capability checks and the same <code>.wasm</code> binary running on Windows, macOS and Linux. It is early and the surface is deliberately small, but the portable execution is working.</p>
 
   <p>The longer path is extending the host adapters — more capabilities, more platform surface, eventually mobile feasibility. The goal stays simple: software that travels like a file, runs in a known sandbox, and asks before it touches anything.</p>
 
