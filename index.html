@@ -61,9 +61,10 @@
     .note p { margin:0 0 14px; font-size:15.5px; line-height:1.55; }
     .note ul { margin:0; padding-left:25px; }
     .note li { margin:0 0 11px; font-size:15.5px; line-height:1.5; }
-    .note blockquote { margin:22px 0; padding:12px 16px; background:#fff7cf; border-left:3px solid #f3c037; border-radius:0 7px 7px 0; font-size:15px; line-height:1.5; }
+    .note blockquote { margin:22px 0; padding:0 14px; color:#59595e; border-left:2px solid #d4d4d6; font-size:15px; font-style:italic; line-height:1.55; }
     .profile { display:grid; grid-template-columns:88px 1fr; gap:18px; align-items:center; margin:4px 0 23px; }
-    .profile img { width:88px; height:88px; object-fit:cover; border-radius:21px; background:#f0e6d2; box-shadow:0 1px 5px rgba(0,0,0,.16); }
+    .profile-button { width:88px;height:88px;padding:0;border:0;border-radius:21px;background:transparent;cursor:zoom-in;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.16); }
+    .profile img { width:100%; height:100%; object-fit:cover; background:#eee; transition:transform .18s ease; }.profile-button:hover img{transform:scale(1.04)}
     .profile strong { display:block; font-size:19px; margin-bottom:5px; }
     .profile span { color:#666; font-size:14px; line-height:1.45; }
     .link-list { list-style:none; padding:0!important; }
@@ -78,13 +79,13 @@
     .post-list time { color:#8a8a8f; font-size:12px; padding-top:3px; }
     .post-list strong { font-size:14.5px; line-height:1.35; }
     .dock-area { display:flex; align-items:center; justify-content:center; }
-    .dock { height:72px; display:flex; align-items:flex-end; gap:7px; padding:9px 10px; background:rgba(210,207,207,.58); border:1px solid rgba(255,255,255,.55); border-radius:19px; box-shadow:0 10px 32px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.42); backdrop-filter:blur(24px) saturate(135%); }
-    .dock-icon { position:relative; width:52px; height:52px; flex:0 0 52px; display:grid; place-items:center; border:0; border-radius:12px; font-size:25px; cursor:pointer; box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),0 2px 6px rgba(0,0,0,.25); transform-origin:bottom; transition:transform .14s ease,filter .14s; text-decoration:none; }
+    .dock { height:66px; display:flex; align-items:flex-end; gap:6px; padding:8px 9px; background:rgba(190,187,188,.62); border:1px solid rgba(255,255,255,.58); border-radius:16px; box-shadow:0 9px 26px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.48); backdrop-filter:blur(26px) saturate(150%); }
+    .dock-icon { position:relative; width:48px; height:48px; flex:0 0 48px; display:grid; place-items:center; border:0; border-radius:11px; font-size:23px; cursor:pointer; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 2px 5px rgba(0,0,0,.28); transform-origin:bottom; transition:transform .14s ease,filter .14s; text-decoration:none; }
     .dock-icon:hover { transform:translateY(-10px) scale(1.23); z-index:2; }
     .dock-icon:hover::before { content:attr(aria-label); position:absolute; bottom:68px; left:50%; transform:translateX(-50%); padding:4px 8px; color:#222; background:rgba(248,248,248,.9); border:1px solid rgba(0,0,0,.15); border-radius:5px; box-shadow:0 3px 12px rgba(0,0,0,.2); font-size:12px; white-space:nowrap; }
     .dock-icon::after { content:""; position:absolute; bottom:-6px; width:4px; height:4px; border-radius:50%; background:#222; opacity:0; }
     .dock-icon.active::after { opacity:1; }
-    .finder{background:linear-gradient(90deg,#4bc5f5 50%,#aee5fa 50%);color:#15354b}.notes-app{background:linear-gradient(#ffd431 0 27%,#fff 27%);color:#777}.terminal{background:#111;color:#5dff72}.photos{background:conic-gradient(#ec4c5a,#f5a82e,#f7db4d,#5fc76b,#56b7dc,#7c70d9,#ec4c5a);border:5px solid #fff}.calendar{background:#fff;color:#222;font-size:16px;line-height:1.05}.calendar strong{display:block;color:#ef473f;font-size:10px;text-transform:uppercase}.mail{background:linear-gradient(#54aff3,#1677dc);color:#fff}.music{background:linear-gradient(#ff7190,#e62d59);color:#fff}.settings-app{background:linear-gradient(#bfc3c8,#777e86);color:#fff}.trash{background:linear-gradient(90deg,#dce4e8,#aab5bc);color:#4b5860}.dock-separator{height:48px;width:1px;background:rgba(55,55,55,.28);margin:0 3px}
+    .finder{background:linear-gradient(90deg,#49bce9 50%,#b9e9f8 50%);color:#15354b}.notes-app{background:linear-gradient(#ffd431 0 27%,#fff 27%);color:#777}.terminal{background:#111;color:#5dff72}.photos{background:#fff}.photo-flower{width:34px;height:34px;border-radius:50%;background:conic-gradient(#ef476f,#ff9f1c,#ffe84a,#4ecb71,#35b9d7,#6378ef,#bd55ca,#ef476f);box-shadow:inset 0 0 0 8px white}.calendar{background:#fff;color:#222;font-size:16px;line-height:1.05}.calendar strong{display:block;color:#ef473f;font-size:10px;text-transform:uppercase}.messages{background:linear-gradient(#5ce76e,#23be48)}.bubble{width:27px;height:22px;border-radius:50%;background:#fff;position:relative}.bubble:after{content:'';position:absolute;left:3px;bottom:-3px;border:5px solid transparent;border-top-color:#fff;transform:rotate(25deg)}.music{background:linear-gradient(#ff7190,#e62d59);color:#fff}.music-note{font-family:Arial,sans-serif;font-weight:bold}.settings-app{background:linear-gradient(#c5c9cd,#7c838a);color:#fff}.gear{width:26px;height:26px;border:6px dotted #fff;border-radius:50%;position:relative}.gear:after{content:'';position:absolute;inset:4px;border:2px solid #fff;border-radius:50%}.trash{background:linear-gradient(90deg,#dce4e8,#aab5bc);color:#4b5860}.trash-can{width:22px;height:28px;border:2px solid #53616a;border-radius:2px;background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(83,97,106,.35) 5px 7px)}.dock-separator{height:44px;width:1px;background:rgba(55,55,55,.28);margin:0 3px}
     .finder-face { position:relative;font-size:28px; font-weight:500; transform:translateY(5px); }.finder-face::before{content:'•  •';position:absolute;left:50%;top:-12px;transform:translateX(-50%);font-size:12px;white-space:pre}
     .notes-lines { width:24px;height:20px;background:repeating-linear-gradient(#aaa 0 1px,transparent 1px 5px);margin-top:12px }
     .popover { position:fixed; top:31px; z-index:30; min-width:240px; padding:6px; display:none; background:rgba(248,246,246,.92); border:1px solid rgba(0,0,0,.12); border-radius:0 0 10px 10px; box-shadow:0 14px 35px rgba(0,0,0,.25); backdrop-filter:blur(25px) saturate(150%); font-size:14px; }
@@ -103,7 +104,9 @@
     .settings-content { padding:30px 48px;overflow:auto; }.settings-content h1{text-align:center;margin:6px 0;font-size:22px}.settings-content>.sub{text-align:center;color:#888;font-size:13px}.laptop{width:110px;height:68px;margin:0 auto 23px;border:5px solid #3a3d41;border-radius:5px;background:#38afe5;box-shadow:0 7px 0 -3px #aaa}.specs{margin-top:32px;border-radius:12px;background:#f3f3f3;overflow:hidden}.spec{display:flex;justify-content:space-between;padding:13px 17px;border-bottom:1px solid #ddd;font-size:13px}.spec:last-child{border:0}.spec span:first-child{color:#777}
     .settings-content>[data-settings-close]{display:none}
     .system-overlay { position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(4,8,15,.72);backdrop-filter:blur(18px);color:white;text-align:center }.system-overlay.open{display:grid}.system-overlay img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.8)}.system-overlay button{margin-top:20px;border:0;border-radius:8px;padding:9px 18px}.system-overlay h2{margin:14px 0 0}
+    .preview-window{position:absolute;left:54%;top:48%;transform:translate(-50%,-50%) scale(.92);z-index:20;width:min(760px,82vw);height:min(610px,calc(100svh - 125px));display:flex;flex-direction:column;opacity:0;pointer-events:none;overflow:hidden;border:1px solid rgba(255,255,255,.72);border-radius:12px;background:#26272a;box-shadow:0 28px 80px rgba(0,0,0,.48);transition:opacity .18s,transform .2s}.preview-window.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}.preview-titlebar{height:48px;flex:0 0 48px;display:grid;grid-template-columns:120px 1fr 120px;align-items:center;padding:0 15px;background:rgba(246,246,246,.96);border-bottom:1px solid #ccc;cursor:grab}.preview-titlebar:active{cursor:grabbing}.preview-traffic{display:flex;gap:8px}.preview-title{text-align:center;font-size:13px}.preview-tools{text-align:right;color:#777;font-size:13px}.preview-stage{flex:1;min-height:0;display:grid;place-items:center;padding:20px;background:#292a2d}.preview-stage img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 8px 28px rgba(0,0,0,.38)}
     .sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+    .preview-stage{position:relative;overflow:hidden}.preview-stage img{position:absolute;inset:20px;width:calc(100% - 40px);height:calc(100% - 40px);max-width:none;max-height:none;object-fit:contain}
     @media (max-width:760px) {
       body { overflow-y:auto; overflow-x:hidden; background-attachment:scroll; }
       .desktop { grid-template-rows:31px 1fr 72px; min-height:100svh; }
@@ -117,11 +120,12 @@
       .note-toolbar::before { content:"‹ Notes"; color:#bd7f00; font-size:15px; cursor:pointer; }
       .note-inner { padding:3px 24px 52px; }
       .profile { grid-template-columns:72px 1fr; }
-      .profile img { width:72px;height:72px; }
+      .profile-button { width:72px;height:72px; }
       .dock { height:60px; gap:5px; padding:7px 8px; }
       .dock-icon { width:42px; height:42px; font-size:21px; }
       .photos,.calendar,.music,.dock-separator { display:none; }
       .settings-window { inset:10px; width:auto;height:calc(100% - 20px);transform:none;grid-template-columns:1fr; }
+      .preview-window{inset:10px;width:auto;height:calc(100% - 20px);transform:scale(.94)}.preview-window.open{transform:scale(1)}
       .settings-sidebar { display:none; }.settings-content{padding:30px 24px}.settings-content>[data-settings-close]{display:block}
     }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important;transition:none!important; } }
@@ -141,7 +145,7 @@
         <aside class="sidebar" aria-label="Notes list">
           <div class="traffic"><button class="dot red" data-window-action="close" aria-label="Close Notes"></button><button class="dot amber" data-window-action="minimize" aria-label="Minimize Notes"></button><button class="dot green" data-window-action="maximize" aria-label="Maximize Notes"></button></div>
           <label class="search-wrap"><span class="sr-only">Search notes</span><input class="search" id="search" type="search" placeholder="Search"></label>
-          <div class="section-label">📌 Pinned</div>
+          <div class="section-label">Pinned</div>
           <nav class="note-list" id="note-list"></nav>
         </aside>
         <article class="note" id="note" tabindex="-1">
@@ -150,37 +154,41 @@
         </article>
       </div>
       <section class="settings-window" id="settings-window" aria-label="System Settings">
-        <aside class="settings-sidebar"><div class="settings-top"><button class="dot red" data-settings-close aria-label="Close settings"></button><span class="dot amber"></span><span class="dot green"></span></div><input class="settings-search" placeholder="Search" aria-label="Search settings"><div class="account"><img src="assets/yashraj-profile.jpg" alt="Yashraj"><div>Yashraj Pardeshi<small>Apple Account</small></div></div><div class="settings-row"><span class="settings-glyph">⌁</span>Wi-Fi</div><div class="settings-row"><span class="settings-glyph">ᛒ</span>Bluetooth</div><div class="settings-row active"><span class="settings-glyph">⚙</span>General</div><div class="settings-row"><span class="settings-glyph">◈</span>Appearance</div></aside>
-        <div class="settings-content"><button class="dot red" data-settings-close aria-label="Close settings" style="float:left"></button><div class="laptop"></div><h1>Yashraj's MacBook</h1><div class="sub">Krate Labs edition</div><div class="specs"><div class="spec"><span>Name</span><span>Yashraj's MacBook</span></div><div class="spec"><span>Chip</span><span>Apple silicon</span></div><div class="spec"><span>Memory</span><span>Powered by curiosity</span></div><div class="spec"><span>Serial number</span><span>KRATE36</span></div></div><h2 style="font-size:14px;font-weight:500;margin-top:26px">macOS</h2><div class="specs" style="margin-top:8px"><div class="spec"><span>🏔️ &nbsp; macOS Sierra-ish</span><span>Version 10.∞ &nbsp;›</span></div></div></div>
+        <aside class="settings-sidebar"><div class="settings-top"><button class="dot red" data-settings-close aria-label="Close settings"></button><span class="dot amber"></span><span class="dot green"></span></div><input class="settings-search" placeholder="Search" aria-label="Search settings"><div class="account"><img src="assets/yashraj-profile.jpg" alt="Yashraj"><div>Yashraj Pardeshi<small>Apple Account</small></div></div><div class="settings-row"><span class="settings-glyph">W</span>Wi-Fi</div><div class="settings-row"><span class="settings-glyph">B</span>Bluetooth</div><div class="settings-row active"><span class="settings-glyph">G</span>General</div><div class="settings-row"><span class="settings-glyph">A</span>Appearance</div></aside>
+        <div class="settings-content"><button class="dot red" data-settings-close aria-label="Close settings" style="float:left"></button><div class="laptop"></div><h1>Yashraj's MacBook</h1><div class="sub">Krate Labs edition</div><div class="specs"><div class="spec"><span>Name</span><span>Yashraj's MacBook</span></div><div class="spec"><span>Chip</span><span>Apple silicon</span></div><div class="spec"><span>Memory</span><span>Powered by curiosity</span></div><div class="spec"><span>Serial number</span><span>KRATE36</span></div></div><h2 style="font-size:14px;font-weight:500;margin-top:26px">macOS</h2><div class="specs" style="margin-top:8px"><div class="spec"><span>macOS Sierra-ish</span><span>Version 10.∞ &nbsp;›</span></div></div></div>
+      </section>
+      <section class="preview-window" id="preview-window" aria-label="Photo Preview">
+        <div class="preview-titlebar"><div class="preview-traffic"><button class="dot red" data-preview-close aria-label="Close Preview"></button><span class="dot amber"></span><span class="dot green"></span></div><div class="preview-title">Yashraj — Preview</div><div class="preview-tools">− &nbsp; 100% &nbsp; +</div></div>
+        <div class="preview-stage"><img src="assets/yashraj-profile.jpg" alt="Yashraj Bhushan Pardeshi portrait"></div>
       </section>
     </main>
     <div class="dock-area" aria-label="App shortcuts">
       <div class="dock">
         <button class="dock-icon finder" aria-label="Finder" data-note="about"><span class="finder-face">◡</span></button>
         <button class="dock-icon notes-app active" aria-label="Notes" data-action="show"><span class="notes-lines"></span></button>
-        <button class="dock-icon photos" aria-label="Photos" data-note="about">✿</button>
+        <button class="dock-icon messages" aria-label="Messages" data-note="links"><span class="bubble"></span></button>
+        <button class="dock-icon photos" aria-label="Photos" data-open-preview><span class="photo-flower"></span></button>
         <button class="dock-icon calendar" aria-label="Calendar" data-note="now"><span><strong>Jul</strong>22</span></button>
         <button class="dock-icon terminal" aria-label="Krate Labs" data-note="layer36">›_</button>
-        <a class="dock-icon mail" aria-label="Mail" href="mailto:incyashraj@gmail.com">✉</a>
-        <a class="dock-icon music" aria-label="Music / X" href="https://x.com/incyashraj">♪</a>
-        <button class="dock-icon settings-app" aria-label="System Settings" data-open-settings>⚙</button>
+        <a class="dock-icon music" aria-label="Music / X" href="https://x.com/incyashraj"><span class="music-note">♫</span></a>
+        <button class="dock-icon settings-app" aria-label="System Settings" data-open-settings><span class="gear"></span></button>
         <span class="dock-separator" aria-hidden="true"></span>
-        <button class="dock-icon trash" aria-label="Trash" data-note="trash">♲</button>
+        <button class="dock-icon trash" aria-label="Trash" data-note="trash"><span class="trash-can"></span></button>
       </div>
     </div>
     <div class="system-overlay" id="system-overlay"><div><img src="assets/yashraj-profile.jpg" alt="Yashraj"><h2>Yashraj Pardeshi</h2><p id="overlay-message">Click to wake</p><button id="wake-button">Wake Mac</button></div></div>
   </div>
   <script>
     const notes = [
-      { id:'about', icon:'📍', title:'about me', date:'7/22/2026', preview:'builder, researcher, person', html:`
-        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>📍 about me</h1>
-        <div class="profile"><img src="assets/yashraj-profile.jpg" alt="Yashraj Bhushan Pardeshi"><div><strong>Yashraj Bhushan Pardeshi</strong><span>technical founder · researcher<br>Mumbai → Zürich → Singapore</span></div></div>
+      { id:'about', icon:'', title:'about me', date:'7/22/2026', preview:'builder, researcher, person', html:`
+        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>about me</h1>
+        <div class="profile"><button class="profile-button" data-open-preview aria-label="Open portrait in Preview"><img src="assets/yashraj-profile.jpg" alt="Yashraj Bhushan Pardeshi"></button><div><strong>Yashraj Bhushan Pardeshi</strong><span>technical founder · researcher<br>Mumbai → Zürich → Singapore</span></div></div>
         <p>I'm a builder who likes operating systems, portable software, long walks, and sending the cold email.</p>
         <p>Right now I'm doing an <strong>MS in Blockchain at NTU</strong> and building <a href="https://github.com/incyashraj/layer6x6">Krate Labs</a>—a capability-safe runtime for portable software.</p>
         <blockquote>Person first, founder second. I care about thoughtful tools, generous communities, and the small art of paying attention.</blockquote>
         <p>If you're building around WebAssembly, capability security, or strange new ways for software to travel, I'd love to hear from you.</p>` },
-      { id:'links', icon:'📎', title:'quick links', date:'7/22/2026', preview:'find me around the internet', html:`
-        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>📎 quick links</h1><ul class="link-list">
+      { id:'links', icon:'', title:'quick links', date:'7/22/2026', preview:'find me around the internet', html:`
+        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>quick links</h1><ul class="link-list">
           <li><span><a href="mailto:incyashraj@gmail.com">email</a> – inbox open, cold emails welcome</span></li>
           <li><span><a href="https://x.com/incyashraj">twitter / x</a> – thoughts in public, sometimes</span></li>
           <li><span><a href="https://github.com/incyashraj">github</a> – where the green squares live</span></li>
@@ -188,24 +196,24 @@
           <li><span><a href="https://incyashraj.github.io/layer6x6/introduction.html">Krate Labs docs</a> – the spec, in pieces</span></li>
           <li><span><a href="https://bouclier.eth.limo">bouclier</a> – an earlier permissions experiment</span></li>
         </ul>` },
-      { id:'principles', icon:'📖', title:'principles', date:'7/22/2026', preview:'how I try to work', html:`
-        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>📖 principles</h1><ul>
+      { id:'principles', icon:'', title:'principles', date:'7/22/2026', preview:'how I try to work', html:`
+        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>principles</h1><ul>
           <li>Build the smallest honest version, then let reality edit it.</li><li>Default deny is a feature, not friction.</li>
           <li>Send the cold email. The worst outcome is usually silence.</li><li>Write things down while they are still confusing.</li>
           <li>Make software portable like files, but safer than apps.</li><li>Be ambitious about the work and gentle with the people.</li>
         </ul>` },
-      { id:'layer36', icon:'🧱', title:'Krate Labs', date:'7/22/2026', preview:'portable software, safely', html:`
-        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>🧱 Krate Labs</h1>
+      { id:'layer36', icon:'', title:'Krate Labs', date:'7/22/2026', preview:'portable software, safely', html:`
+        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>Krate Labs</h1>
         <p><strong>Krate Labs is building a safe runtime for portable software.</strong></p><p>It runs WebAssembly components in isolated sandboxes and makes every capability explicit: files, network, environment, clocks, and more.</p>
         <a class="project-card" href="https://github.com/incyashraj/layer6x6"><strong>Explore Krate Labs on GitHub ↗</strong><span>Rust + Wasmtime · capability-checked · portable by construction</span></a>
         <h2>the idea</h2><ul><li>software should travel cleanly across operating systems</li><li>permissions should be visible and auditable</li><li>the host—not the guest—should stay in control</li></ul>` },
-      { id:'now', icon:'🌱', title:'now', date:'7/22/2026', preview:'what has my attention', html:`
-        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>🌱 now</h1><ul>
+      { id:'now', icon:'', title:'now', date:'7/22/2026', preview:'what has my attention', html:`
+        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>now</h1><ul>
           <li>building Krate Labs and shipping past the first release candidate</li><li>finishing my MS Blockchain at Nanyang Technological University</li>
           <li>reading about capability security, WASI, sandboxing, and governance</li><li>talking with early users and thoughtful collaborators</li>
           <li>learning Singapore one long walk at a time</li></ul>` },
-      { id:'writing', icon:'✏️', title:'writing', date:'5/23/2026', preview:'notes on systems and software', html:`
-        <div class="note-date">May 23, 2026 at 10:36 AM</div><h1>✏️ writing</h1><div class="post-list">
+      { id:'writing', icon:'', title:'writing', date:'5/23/2026', preview:'notes on systems and software', html:`
+        <div class="note-date">May 23, 2026 at 10:36 AM</div><h1>writing</h1><div class="post-list">
           <a href="posts/universal-capabilities-in-AI-era.html"><time>2026 · 05</time><strong>Universal protocols are becoming important in the AI era.</strong></a>
           <a href="posts/portable-software.html"><time>2026 · 04</time><strong>Why software should be portable like files.</strong></a>
           <a href="posts/ucap-permissions.html"><time>2026 · 03</time><strong>UCap, briefly—explicit permissions for a default-deny world.</strong></a>
@@ -214,16 +222,16 @@
           <a href="posts/uzh-notes.html"><time>2025 · 12</time><strong>Notes from UZH—distributed systems, slowly.</strong></a>
           <a href="posts/cold-emailing.html"><time>2025 · 10</time><strong>A short defense of cold-emailing your way through life.</strong></a>
         </div>` },
-      { id:'repeat', icon:'💡', title:'on repeat', date:'7/21/2026', preview:'ideas I keep returning to', html:`
-        <div class="note-date">July 21, 2026 at 11:42 PM</div><h1>💡 on repeat</h1><ul><li>portable software</li><li>capability discipline</li><li>small tools with sharp edges sanded down</li><li>long conversations after conferences</li><li>electronic / house, lane 8 sort of weather</li></ul>` },
-      { id:'reading', icon:'📚', title:'reading list', date:'7/21/2026', preview:'the pile never gets shorter', html:`
-        <div class="note-date">July 21, 2026 at 9:08 PM</div><h1>📚 reading list</h1><ul><li>the WebAssembly Component Model</li><li>object-capability security</li><li>operating-system sandboxing</li><li>cryptocurrency regulation and digital governance</li><li>papers that make one good idea feel inevitable</li></ul>` },
-      { id:'trash', icon:'🗑️', title:'trash', date:'7/22/2026', preview:'still empty, thankfully', html:`
-        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>🗑️ trash</h1><p>Nothing here. I don't throw away good ideas—I rename them <em>research</em>.</p>` }
+      { id:'repeat', icon:'', title:'on repeat', date:'7/21/2026', preview:'ideas I keep returning to', html:`
+        <div class="note-date">July 21, 2026 at 11:42 PM</div><h1>on repeat</h1><ul><li>portable software</li><li>capability discipline</li><li>small tools with sharp edges sanded down</li><li>long conversations after conferences</li><li>electronic / house, lane 8 sort of weather</li></ul>` },
+      { id:'reading', icon:'', title:'reading list', date:'7/21/2026', preview:'the pile never gets shorter', html:`
+        <div class="note-date">July 21, 2026 at 9:08 PM</div><h1>reading list</h1><ul><li>the WebAssembly Component Model</li><li>object-capability security</li><li>operating-system sandboxing</li><li>cryptocurrency regulation and digital governance</li><li>papers that make one good idea feel inevitable</li></ul>` },
+      { id:'trash', icon:'', title:'trash', date:'7/22/2026', preview:'still empty, thankfully', html:`
+        <div class="note-date">July 22, 2026 at 3:23 PM</div><h1>trash</h1><p>Nothing here. I don't throw away good ideas—I rename them <em>research</em>.</p>` }
     ];
     const list = document.getElementById('note-list'), content = document.getElementById('note-content'), win = document.getElementById('window'), search = document.getElementById('search');
     let active = location.hash.slice(1) || 'links';
-    function renderList(query='') { const q=query.toLowerCase(); const visible=notes.filter(n=>(n.title+' '+n.preview).toLowerCase().includes(q)); list.innerHTML=visible.length?visible.map(n=>`<button class="note-button ${n.id===active?'active':''}" data-id="${n.id}"><span><span class="note-title">${n.icon} ${n.title}</span><span class="note-preview"><time>${n.date}</time>${n.preview}</span></span><span class="note-arrow">›</span></button>`).join(''):`<div class="empty">No notes found.</div>`; }
+    function renderList(query='') { const q=query.toLowerCase(); const visible=notes.filter(n=>(n.title+' '+n.preview).toLowerCase().includes(q)); list.innerHTML=visible.length?visible.map(n=>`<button class="note-button ${n.id===active?'active':''}" data-id="${n.id}"><span><span class="note-title">${n.title}</span><span class="note-preview"><time>${n.date}</time>${n.preview}</span></span><span class="note-arrow">›</span></button>`).join(''):`<div class="empty">No notes found.</div>`; }
     function closeMenus(){document.querySelectorAll('.popover,.menu-trigger').forEach(el=>el.classList.remove('open'))}
     function showNotes(){win.classList.remove('hidden');document.getElementById('settings-window').classList.remove('open');document.querySelector('.settings-app').classList.remove('active');document.querySelector('.notes-app').classList.add('active');document.querySelector('.app-name').textContent='Notes'}
     function openNote(id,push=true){ const n=notes.find(n=>n.id===id)||notes[1]; active=n.id; content.innerHTML=n.html; renderList(search.value); showNotes(); win.classList.add('reading'); document.querySelectorAll('.dock-icon[data-note]').forEach(el=>el.classList.toggle('active',el.dataset.note===active)); document.querySelector('.notes-app').classList.add('active'); if(push) history.replaceState(null,'','#'+active); document.getElementById('note').scrollTop=0; closeMenus(); }
@@ -240,8 +248,11 @@
     document.querySelectorAll('[data-window-action]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();const a=el.dataset.windowAction;if(a==='maximize')win.classList.toggle('maximized');else{win.classList.add('hidden');document.querySelector('.notes-app').classList.remove('active');document.querySelector('.app-name').textContent='Finder'}}));
     document.querySelectorAll('[data-action="sleep"],[data-action="lock"],[data-action="restart"],[data-action="shutdown"]').forEach(el=>el.addEventListener('click',()=>{const action=el.dataset.action;document.getElementById('overlay-message').textContent=action==='lock'?'Screen locked — click to sign in':action==='sleep'?'Your web Mac is sleeping':'That would be dramatic. Nothing was actually '+action+'ed.';document.getElementById('system-overlay').classList.add('open');closeMenus()}));
     document.getElementById('wake-button').addEventListener('click',()=>document.getElementById('system-overlay').classList.remove('open'));
+    function openPreview(){document.getElementById('preview-window').classList.add('open');document.querySelector('.app-name').textContent='Preview';closeMenus()}
+    document.addEventListener('click',e=>{if(e.target.closest('[data-open-preview]'))openPreview()});
+    document.querySelector('[data-preview-close]').addEventListener('click',()=>{document.getElementById('preview-window').classList.remove('open');document.querySelector('.app-name').textContent=win.classList.contains('hidden')?'Finder':'Notes'});
     function makeDraggable(handle,target){let dragging=false,dx=0,dy=0;handle.addEventListener('pointerdown',e=>{if(innerWidth<=760||e.target.closest('button'))return;const r=target.getBoundingClientRect();target.style.left=r.left+'px';target.style.top=r.top+'px';target.style.transform='none';dx=e.clientX-r.left;dy=e.clientY-r.top;dragging=true;handle.setPointerCapture(e.pointerId)});handle.addEventListener('pointermove',e=>{if(!dragging)return;target.style.left=Math.max(0,Math.min(innerWidth-target.offsetWidth,e.clientX-dx))+'px';target.style.top=Math.max(31,Math.min(innerHeight-target.offsetHeight-75,e.clientY-dy))+'px'});handle.addEventListener('pointerup',()=>dragging=false)}
-    makeDraggable(document.querySelector('.traffic'),win);makeDraggable(document.querySelector('.settings-top'),document.getElementById('settings-window'));
+    makeDraggable(document.querySelector('.traffic'),win);makeDraggable(document.querySelector('.settings-top'),document.getElementById('settings-window'));makeDraggable(document.querySelector('.preview-titlebar'),document.getElementById('preview-window'));
     document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='w'){win.classList.add('hidden');e.preventDefault()}if(e.key==='Escape')closeMenus()});
     function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+'  '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});} tick();setInterval(tick,30000);
     renderList(); openNote(active,false);
