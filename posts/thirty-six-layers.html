@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>The thirty-six layers, briefly explained — @incyashraj</title>
-<meta name="description" content="The name isn't arbitrary. Here's what it means and why it stuck." />
+<title>Why the name changed to Krate — @incyashraj</title>
+<meta name="description" content="Why Layer36 became Krate and what stayed the same underneath the name." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;700&family=Inter:wght@400;500;700&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,700&display=swap" rel="stylesheet">
@@ -58,20 +58,20 @@
 <div class="top">
   <a href="/" class="badge">ZINE</a>
   <a href="/#writing" class="back">← back to writing</a>
-  <span style="font-family:var(--hand);font-size:20px;">vol. 36</span>
+  <span style="font-family:var(--hand);font-size:20px;">a naming note</span>
 </div>
 
 <header class="post-header">
   <div class="post-meta"><span>2026 · 01</span><span>5 min read</span><span>@incyashraj</span></div>
-  <h1>the <span class="hl">thirty-six</span> layers, briefly explained.</h1>
-  <span class="post-lede">The name isn't arbitrary. Here's what it means and why it stuck.</span>
+  <h1>why <span class="hl">Layer36</span> became Krate.</h1>
+  <span class="post-lede">The old name described a layer. The new name describes what it lets you carry.</span>
 </header>
 
 <hr class="divider" />
 
 <article class="post-body">
 
-  <p>People ask about the name. Layer36 — where does that come from? Is it a reference to the OSI model? A joke about how many abstraction layers software already has? A meaningful number with a clean origin story?</p>
+  <p>Krate began under the name Layer36. People asked whether it was a reference to the OSI model, a joke about how many abstraction layers software already has or a meaningful number with a clean origin story.</p>
 
   <p>The honest answer is a little of all three, in a way I find useful rather than embarrassing.</p>
 
@@ -85,21 +85,21 @@
 
   <blockquote>You inherit the decisions of every layer below you. Most of the time you don't know what those decisions were.</blockquote>
 
-  <h2>where layer36 sits</h2>
+  <h2>where Krate sits</h2>
 
-  <p>Layer36 is not trying to replace the stack. It's trying to add one more layer — a carefully designed one — that sits between your application logic and the platform-specific layers below it. The runtime layer.</p>
+  <p>Krate is not trying to replace the stack. It adds one carefully designed layer between your application logic and the platform specific layers below it. That is the runtime layer.</p>
 
   <p>That layer does three things: it takes a portable execution format (<code>.wasm</code>), it provides a single API surface (UAPI) that your app talks to instead of talking to the OS directly, and it enforces capability discipline (UCap) at the boundary between your app and everything below.</p>
 
   <p>36 is a small number. It's meant to suggest something minimal — a layer that adds what you need without adding a lot of what you don't. It's also 6 squared, which I find satisfying in the same way I find good system design satisfying: there's structure under the surface, even when the surface looks simple.</p>
 
-  <h2>why naming matters</h2>
+  <h2>why the name changed</h2>
 
-  <p>I spent a lot of time at UZH studying distributed systems, which are systems defined entirely by their layers and their interfaces. The name of a layer matters because it shapes how you think about what belongs there and what doesn't. A layer called "network" pulls in assumptions about protocols. A layer called "transport" pulls in different ones.</p>
+  <p>My distributed systems research at UZH taught me to pay attention to layers and interfaces. Krate is independent work that I began later, but that way of thinking still influences how I design it.</p>
 
-  <p>"Layer36" is a name that says: there is a layer here, it is purposefully minimal, and it sits in a specific place in the stack. The number is small enough to be memorable and specific enough to not mean "everything."</p>
+  <p>Layer36 described where the runtime sits. Krate says more about what it is for. An application becomes one thing you can carry between operating systems instead of rebuilding it for each one.</p>
 
-  <p>Also, I like names that carry a little weight without explaining themselves immediately. You have to spend a moment with it. That felt right for something I expect to be spending a lot of time with.</p>
+  <p>The architecture did not change with the name. The goal is still one portable application file, a small common interface and no authority until the user grants it.</p>
 
 </article>
 

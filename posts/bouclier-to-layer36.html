@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>From Bouclier to Layer36 — what permissions taught me — @incyashraj</title>
+<title>From Bouclier to Krate: what permissions taught me — @incyashraj</title>
 <meta name="description" content="Building an ERC-7579 permission layer for AI agents before building a runtime wasn't accidental. Here's the thread." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +64,7 @@
 
 <header class="post-header">
   <div class="post-meta"><span>2026 · 02</span><span>9 min read</span><span>@incyashraj</span></div>
-  <h1>from <span class="hl">bouclier</span> to layer36 — what permissions taught me.</h1>
+  <h1>from <span class="hl">Bouclier</span> to Krate: what permissions taught me.</h1>
   <span class="post-lede">Building a permission layer for AI agents on-chain before building a runtime wasn't accidental. Here's the thread.</span>
 </header>
 
@@ -90,19 +90,19 @@
 
   <h2>the connection to karana</h2>
 
-  <p>Before Bouclier I built Karana OS — an intent-driven OS for IoT devices with a custom kernel, scheduler, and hardware abstraction layer. 200,000 lines of Rust, C, and Assembly. The AI task layer chains device capabilities at runtime based on inferred user goals.</p>
+  <p>Before Bouclier I built Karana OS, an intent driven operating system experiment for IoT devices with a custom kernel, scheduler and hardware abstraction layer. The AI task layer chains device capabilities at runtime based on inferred user goals.</p>
 
   <p>That project was a deep education in what happens when you don't think carefully about the boundary between your logic and the platform underneath. IoT devices run on a dozen different chip architectures with different syscall conventions, different peripheral models, different ideas about what a "process" is. Every hardware abstraction I wrote was a small tax on portability — a place where the logic became slightly more married to one specific host.</p>
 
   <p>Two projects. One pointed at permission. The other pointed at portability. Both kept arriving at the same boundary: the line between what a piece of software is and what the host environment is willing to let it do.</p>
 
-  <h2>what layer36 is trying to do</h2>
+  <h2>what Krate is trying to do</h2>
 
-  <p>Layer36 is the attempt to address both problems at once. WebAssembly as the portable execution format — the same <code>.wasm</code> binary runs deterministically on any conforming runtime, no recompilation per host. UAPI as the single call surface — one dialect for files, processes, and network, translated by host adapters rather than reimplemented per platform. UCap as the permission layer — capability-checked by default, deny everything not explicitly granted.</p>
+  <p>Krate is the attempt to address both problems at once. WebAssembly is the portable execution format, so the same <code>.wasm</code> binary runs deterministically on any conforming runtime without recompilation for each host. UAPI is the single call surface for files, processes and networks, translated by host adapters instead of reimplemented for every platform. UCap is the permission layer, capability checked by default and denying everything that is not explicitly granted.</p>
 
   <p>The Bouclier experience shaped UCap directly. The on-chain model worked because permissions were explicit, unforgeable, and tied to specific resources rather than granted in bulk. UCap is the same discipline applied to a software runtime: capabilities name specific resources, grants are auditable, and the default is deny.</p>
 
-  <p>Building Bouclier taught me what a good permission model feels like from the inside. Building Karana taught me what a bad portability story costs over time. Layer36 exists because I couldn't find a runtime that took both problems seriously at once.</p>
+  <p>Building Bouclier taught me what a good permission model feels like from the inside. Building Karana taught me what a bad portability story costs over time. Krate exists because I could not find a runtime that took both problems seriously at once.</p>
 
   <blockquote>All of it led here. Every project was a class on a different part of the same problem.</blockquote>
 
